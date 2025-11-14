@@ -30,3 +30,4 @@ To serve the built frontend from the backend:
 Notes:
 - Stripe integration is functional server-side; to accept real cards set STRIPE_SECRET and VITE_STRIPE_PUBLISHABLE_KEY.
 - SQLite is used by design per your request (not recommended for heavy production but OK for small stores or prototypes).
+"# footwear-ecommerce" 
