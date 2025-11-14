@@ -1,0 +1,30 @@
+name: Build & Test & Deploy
+on: [push]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      NODE_ENV: production
+    steps:
+      - uses: actions/checkout@v3
+      - name: Setup Node
+        uses: actions/setup-node@v3
+        with:
+          node-version: 18
+      - name: Install and build frontend
+        working-directory: ./frontend
+        run: |
+          npm install
+          npm run build
+      - name: Copy frontend build to backend/public
+        run: |
+          rm -rf backend/public/*
+          cp -r frontend/dist/* backend/public/
+      - name: Install backend deps & run tests
+        working-directory: ./backend
+        run: |
+          npm install
+          node seed.js
+          npm test
+      - name: Prepare deployment (Render/Vercel)
+        run: echo "Add deploy steps here that use secrets to push to providers"

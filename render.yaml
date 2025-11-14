@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: footwear-backend
+    env: node
+    plan: free
+    branch: main
+    buildCommand: cd backend && npm install && npm run build || true
+    startCommand: cd backend && npm start
+    envVars:
+      - key: STRIPE_SECRET
+        fromDatabase: false
+      - key: JWT_SECRET
+        fromDatabase: false
+      - key: REFRESH_SECRET
+        fromDatabase: false
+      - key: CLOUDINARY_URL
+        fromDatabase: false
